@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Часто задаваемые вопросы</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #09070f;
+      color: #e8ddff;
+      padding: 80px 20px;
+    }
+    .container { max-width: 760px; margin: 0 auto; }
+    .subtitle {
+      font-size: 11px; letter-spacing: 1px;
+      color: #a78bfa; margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 48px; line-height: 1.2;
+      margin-bottom: 18px; color: #c4a5ff;
+    }
+    .description {
+      font-size: 16px; line-height: 1.5;
+      color: #b7a9cc; max-width: 550px; margin-bottom: 15px;
+    }
+    .faq-item { border-top: 1px solid #382653; }
+    .question {
+      width: 100%; border: 0; background: none;
+      padding: 25px 5px; display: flex;
+      align-items: center; justify-content: space-between;
+      cursor: pointer; text-align: left;
+      color: #e4d5ff; font-size: 16px; font-weight: bold;
+    }
+    .question-left { display: flex; align-items: center; gap: 25px; }
+    .number { font-size: 10px; color: #8065a8; font-weight: normal; }
+    .icon { font-size: 23px; font-weight: normal; color: #b58aff; }
+    .answer {
+      display: none; padding: 0 45px 25px;
+      font-size: 14px; line-height: 1.5; color: #b7a9cc;
+    }
+    .faq-item.active .answer { display: block; }
+    .question:hover { color: #c4a5ff; }
+    .faq-item.active { background: #100b1b; }
+    .faq-item.active .question { padding-bottom: 15px; }
+    @media (max-width: 600px) {
+      body { padding: 40px 18px; }
+      h1 { font-size: 36px; }
+      .question { font-size: 14px; }
+      .question-left { gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="subtitle">ФЕСТИВАЛЬ СОВРЕМЕННОГО ИСКУССТВА</div>
+    <h1>Часто задаваемые<br>вопросы</h1>
+    <p class="description">
+      Перед посещением выставок ознакомьтесь с ответами
+      на самые популярные вопросы.
+    </p>
+
+    <section class="faq" aria-label="Часто задаваемые вопросы">
+      <div class="faq-item">
+        <button class="question" type="button" aria-expanded="false">
+          <span class="question-left"><span class="number">01</span>Можно ли посетить все выставки по одному билету?</span>
+          <span class="icon" aria-hidden="true">+</span>
+        </button>
+        <div class="answer">
+          Да. Единый билет действует на все публичные экспозиции фестиваля в течение выбранной даты.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="question" type="button" aria-expanded="false">
+          <span class="question-left"><span class="number">02</span>Нужно ли заранее записываться на экскурсии?</span>
+          <span class="icon" aria-hidden="true">+</span>
+        </button>
+        <div class="answer">
+          Большинство экскурсий доступны без записи, однако авторские маршруты требуют предварительного бронирования через личный кабинет.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="question" type="button" aria-expanded="false">
+          <span class="question-left"><span class="number">03</span>Можно ли фотографировать экспонаты?</span>
+          <span class="icon" aria-hidden="true">+</span>
+        </button>
+        <div class="answer">
+          Фотосъёмка разрешена в большинстве залов без использования вспышки.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="question" type="button" aria-expanded="false">
+          <span class="question-left"><span class="number">04</span>Есть ли скидки для студентов?</span>
+          <span class="icon" aria-hidden="true">+</span>
+        </button>
+        <div class="answer">
+          Да, при предъявлении действующего студенческого билета.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="question" type="button" aria-expanded="false">
+          <span class="question-left"><span class="number">05</span>Можно ли вернуть билет?</span>
+          <span class="icon" aria-hidden="true">+</span>
+        </button>
+        <div class="answer">
+          Возврат возможен не позднее чем за семь дней до открытия фестиваля.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll(".question").forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const isOpen = item.classList.toggle("active");
+
+        button.setAttribute("aria-expanded", String(isOpen));
+        button.querySelector(".icon").textContent = isOpen ? "×" : "+";
+      });
+    });
+  </script>
+</body>
+</html>
